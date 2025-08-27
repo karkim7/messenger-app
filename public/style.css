@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    height: 100vh;
+}
+
+#app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+#auth-container h1 {
+    margin-bottom: 25px;
+    color: #1877f2;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+#auth-container input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #dddfe2;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+}
+
+#auth-container input:focus {
+    outline: none;
+    border-color: #1877f2;
+    box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+}
+
+#auth-container button {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    background-color: #1877f2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#auth-container button:hover {
+    background-color: #166fe5;
+    transform: translateY(-1px);
+}
+
+#auth-container button:active {
+    transform: translateY(0);
+}
+
+#auth-container a {
+    color: #1877f2;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#auth-container a:hover {
+    text-decoration: underline;
+}
+
+#auth-container p {
+    margin-top: 15px;
+    color: #65676b;
+}
+
+#main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #1877f2;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#current-user {
+    font-weight: 500;
+}
+
+#user-info button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#user-info button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#chat-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#contacts-list {
+    width: 320px;
+    background-color: white;
+    border-right: 1px solid #e4e6eb;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#contacts-list h3 {
+    padding: 20px;
+    background-color: #f8f9fa;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #65676b;
+    border-bottom: 1px solid #e4e6eb;
+}
+
+#contacts {
+    padding: 10px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.contact {
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.contact:hover {
+    background-color: #f0f2f5;
+    transform: translateX(2px);
+}
+
+.contact.active {
+    background-color: #e7f3ff;
+    border-color: #1877f2;
+}
+
+.contact-name {
+    font-weight: 600;
+    color: #1c1e21;
+    margin-bottom: 4px;
+}
+
+.contact-phone {
+    font-size: 14px;
+    color: #65676b;
+}
+
+.contact-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.contact-status.online {
+    background-color: #4CAF50;
+    border: 2px solid #2E7D32;
+}
+
+.contact-status.offline {
+    background-color: #ccc;
+    border: 2px solid #999;
+}
+
+.contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+
+
+#conversation {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f0f2f5;
+}
+
+#messages-header {
+    padding: 20px;
+    background-color: white;
+    border-bottom: 1px solid #e4e6eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+#current-contact {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1c1e21;
+    margin: 0;
+}
+
+#messages-container {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background-color: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 12px 18px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+    word-break: break-word;
+    animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.sent {
+    background-color: #1877f2;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 6px;
+}
+
+.message.received {
+    background-color: white;
+    color: #333;
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.message-sender {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    opacity: 0.9;
+}
+
+.message.sent .message-sender {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.message.received .message-sender {
+    color: #1877f2;
+}
+
+.message-text {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.message-time {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 4px;
+    text-align: right;
+}
+
+#message-input {
+    padding: 20px;
+    background-color: white;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-top: 1px solid #e4e6eb;
+}
+
+#message-text {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid #dddfe2;
+    border-radius: 24px;
+    font-size: 15px;
+    resize: none;
+    min-height: 20px;
+    max-height: 120px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#message-text:focus {
+    border-color: #1877f2;
+}
+
+#message-input button {
+    padding: 14px 24px;
+    background-color: #1877f2;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    min-width: 80px;
+}
+
+#message-input button:hover {
+    background-color: #166fe5;
+    transform: translateY(-1px);
+}
+
+#message-input button:active {
+    transform: translateY(0);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #auth-container {
+        margin: 50px 20px;
+        padding: 20px;
+    }
+    
+    #chat-container {
+        flex-direction: column;
+    }
+    
+    #contacts-list {
+        width: 100%;
+        height: 200px;
+        border-right: none;
+        border-bottom: 1px solid #e4e6eb;
+    }
+    
+    .message {
+        max-width: 85%;
+    }
+    
+    header {
+        padding: 12px 15px;
+    }
+    
+    #messages-header {
+        padding: 15px;
+    }
+    
+    #messages-container {
+        padding: 15px;
+    }
+    
+    #message-input {
+        padding: 15px;
+    }
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Empty state for contacts */
+#contacts:empty::before {
+    content: "No contacts found";
+    display: block;
+    text-align: center;
+    padding: 40px 20px;
+    color: #65676b;
+    font-style: italic;
+}
+
+/* Empty state for messages */
+#messages-container:empty::before {
+    content: "No messages yet. Start the conversation!";
+    display: block;
+    text-align: center;
+    padding: 40px 20px;
+    color: #65676b;
+    font-style: italic;
+    margin: auto;
+}
+
+.shared-image {
+    max-width: 200px;
+    border-radius: 10px;
+    margin-top: 5px;
+    display: block;
+}
+
+.message a {
+    color: #1877f2;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.message a:hover {
+    text-decoration: underline;
+}
+
+#file-btn {
+    background-color: #f0f2f5;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+#file-btn:hover {
+    background-color: #e4e6eb;
+}

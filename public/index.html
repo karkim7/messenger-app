@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Messenger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="auth-container">
+            <h1>Simple Messenger</h1>
+            <div id="login-form">
+                <h2>Login</h2>
+                <input type="text" id="login-phone" placeholder="Phone Number" required>
+                <button id="login-btn">Login</button>
+                <p>Don't have an account? <a href="#" id="show-register-link">Register</a></p>
+            </div>
+            <div id="register-form" style="display:none">
+                <h2>Register</h2>
+                <input type="text" id="register-name" placeholder="Full Name" required>
+                <input type="text" id="register-phone" placeholder="Phone Number" required>
+                <input type="email" id="register-email" placeholder="Email" required>
+                <button id="register-btn">Register</button>
+                <p>Already have an account? <a href="#" id="show-login-link">Login</a></p>
+            </div>
+        </div>
+
+        <div id="main-container" style="display:none">
+            <header>
+                <h2>Simple Messenger</h2>
+                <div id="user-info">
+                    <span id="current-user"></span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </header>
+            
+            <div id="chat-container">
+                <div id="contacts-list">
+                    <h3>Contacts</h3>
+                    <div id="contacts"></div>
+                </div>
+                <div id="conversation">
+                    <div id="messages-header">
+                        <h3 id="current-contact">Select a contact to start chatting</h3>
+                    </div>
+                    <div id="messages-container"></div>
+                    <div id="typing-indicator" style="display: none;">Someone is typing...</div>
+                    <div id="message-input">
+                        <input type="text" id="message-text" placeholder="Type your message...">
+                        <input type="file" id="file-input" style="display:none">
+                        <button id="file-btn">📎</button>
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
